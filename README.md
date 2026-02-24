@@ -1,73 +1,123 @@
-# React + TypeScript + Vite
+# 🎓 DemoFest — College Fest Events Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive single-page application built with **Vite + React + TypeScript** that fetches and displays college fest event data live from a public Google Sheet.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+- 📋 **Live data** — fetches events from Google Sheets via the gviz JSON endpoint
+- 🔍 **Search** — filter events by name in real-time
+- ↻ **Refresh** — re-fetch latest data with one click
+- 📅 **Auto-sorted** — events sorted by date (ascending)
+- ⚡ **Fast** — Vite HMR, zero build-time lag
+- 💡 **Light theme** — professional college fest UI (navy + gold palette)
+- 🛡️ **Type-safe** — full TypeScript with `EventItem` type
+- 🔒 **Env-secured** — Sheet ID stored in `.env`, never committed
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🗂️ Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+demofest/
+├── src/
+│   ├── types/
+│   │   └── event.ts          # EventItem TypeScript type
+│   ├── lib/
+│   │   └── sheet.ts          # Google Sheets gviz fetch + parse logic
+│   ├── pages/
+│   │   └── EventsPage.tsx    # Main page component
+│   ├── styles/
+│   │   └── events.css        # Light theme CSS
+│   ├── App.tsx               # Root component
+│   └── main.tsx              # Vite entry point
+├── .env                      # 🔒 Local secrets (not committed)
+├── .env.example              # Template for env setup
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/imaryan02/DemoFest.git
+cd DemoFest
 ```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up environment variables
+
+Copy `.env.example` to `.env` and fill in your Google Sheet details:
+
+```bash
+cp .env.example .env
+```
+
+```env
+VITE_SHEET_ID=your_google_sheet_id_here
+VITE_SHEET_GID=0
+```
+
+> The Sheet must be publicly accessible (Anyone with the link → Viewer).
+
+### 4. Run the dev server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## 📊 Google Sheet Format
+
+The app expects the following **column order** (Row 1 = headers, automatically skipped):
+
+| Column | Field       | Example              |
+|--------|-------------|----------------------|
+| A      | id          | 1                    |
+| B      | name        | Medical Quiz         |
+| C      | description | Basic knowledge quiz |
+| D      | date        | 2026-02-10           |
+| E      | time        | 10:00 AM             |
+| F      | venue       | Auditorium Hall      |
+
+> **Sheet URL:** [View Sheet](https://docs.google.com/spreadsheets/d/1PE9CN6AwQxRYLyPfdjBW74wvpsdeNfmuIWkWTYLb4mA/edit?usp=sharing)
+
+---
+
+## 🛠️ Tech Stack
+
+| Tool | Purpose |
+|------|---------|
+| [Vite](https://vitejs.dev/) | Build tool & dev server |
+| [React 19](https://react.dev/) | UI library |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [Google Sheets gviz API](https://developers.google.com/chart/interactive/docs/querylanguage) | Data source (no backend needed) |
+| Vanilla CSS | Styling (Inter + Playfair Display) |
+
+---
+
+## 📦 Build for Production
+
+```bash
+npm run build
+```
+
+Output will be in the `dist/` folder, ready to deploy on Vercel, Netlify, or GitHub Pages.
+
+---
+
+## 📄 License
+
+MIT © [Aryan Gupta](https://github.com/imaryan02)
